@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import '../styles/Navbar.css'
+import { useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
   const [show, setShow] = useState(false);
   const [showDropDown, setShowDropDown] = useState(false)
+  const navigate = useNavigate()
 
   useEffect(() => {
     window.addEventListener("scroll", () => {
@@ -29,7 +31,7 @@ const Navbar = () => {
       {showDropDown && (
         <div className="dropdown">
           <span>John doe</span>
-          <span>Logout</span>
+          <span onClick={() => navigate("/login")}>Logout</span>
         </div>
       )}
     </div>
