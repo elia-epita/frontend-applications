@@ -7,4 +7,9 @@ export interface Movie {
   release_date: string;
 }
 
+export interface User {
+  username: string;
+  token: string;
+}
+
 export type MoviesByCategory = Record<string, Movie[]>
