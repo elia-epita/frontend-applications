@@ -4,8 +4,10 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { movieApi } from "../constants/axios.ts";
 import { movieApiRequests } from "../constants/requests.ts";
+import { useAppStateContext } from "../hooks/useAppStateContext.tsx";
 
 const LoginForm = () => {
+  const { dispatch } = useAppStateContext()
 
   const navigate = useNavigate();
 
@@ -24,21 +26,27 @@ const LoginForm = () => {
   const authentication = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
 
-    if(!email || !password) {
+    if (!email || !password) {
       setMessage("all fields are required");
     } else {
-      movieApi.post<{token: string; username: string}>(movieApiRequests.login, {
+      movieApi.post<{ token: string; username: string }>(movieApiRequests.login, {
         email: email,
         password: password
       }).then((response) => {
-        localStorage.setItem('user', JSON.stringify(response.data))
+        dispatch({
+          type: "Login",
+          payload: {
+            token: response.data.token,
+            username: response.data.username
+          }
+        })
         navigate('/home')
       }).catch((error) => {
         console.log(error)
         setMessage(error.response.data.message)
       })
     }
- 
+
   };
 
   return (

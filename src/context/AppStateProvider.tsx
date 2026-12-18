@@ -8,7 +8,7 @@ export interface AppStateContextValue {
 
 const INITIAL_STATE: AppState = {
   isAuthenticated: localStorage.getItem('user') ? true : false,
-  user: JSON.parse(localStorage.getItem('user') as string)
+  user: localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user') as string) : null
 }
 
 export const AppStateContext = createContext<AppStateContextValue>(
@@ -18,6 +18,9 @@ export const AppStateContext = createContext<AppStateContextValue>(
 export const AppStateProvider = ({children}: {children: ReactNode}) => {
   const [state, dispatch] = useReducer(AppStateReducer, INITIAL_STATE)
 
+  console.log("AppStateProvider children ", children)
+  console.log("AppStateProvider state ", state)
+  console.log("AppStateProvider dispatch ", dispatch)
   return (
     <AppStateContext.Provider value={{appState: state, dispatch}}>
       {children}

@@ -10,6 +10,7 @@ export type AppStateAction =
   | { type: "Logout"; }
 
 export const AppStateReducer = (state: AppState, action: AppStateAction): AppState => {
+  console.log("AppStateReducer called")
   switch (action.type) {
     case "Login":
       console.log(action.payload)

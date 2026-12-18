@@ -4,14 +4,22 @@ import LoginPage from './pages/LoginPage.tsx'
 import HomePage from './pages/HomePage.tsx'
 import MovieDetailsPage from './pages/MovieDetailsPage.tsx'
 import NotFound from './pages/NotFound.tsx'
+import PublicRoute from './routes/PublicRoute.tsx'
+import PrivateRoute from './routes/PrivateRoute.tsx'
 
 const App = () => {
   return (
     <>
       <Routes>
-        <Route path='/login' element={<LoginPage />} />
-        <Route path='/home' element={<HomePage />} />
-        <Route path='/movie/:movie_id' element={<MovieDetailsPage />} />
+        <Route element={<PublicRoute />}>
+          <Route path='/login' element={<LoginPage />} />
+        </Route>
+        <Route element={<PrivateRoute />}>
+          <Route path='/home' element={<HomePage />} />
+        </Route>
+        <Route element={<PrivateRoute />}>
+          <Route path='/movie/:movie_id' element={<MovieDetailsPage />} />
+        </Route>
         <Route path='/*' element={<NotFound />} />
       </Routes>
     </>

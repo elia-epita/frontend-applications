@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import '../styles/Navbar.css'
 import { useNavigate } from 'react-router-dom';
+import { useAppStateContext } from '../hooks/useAppStateContext.tsx';
 
 const Navbar = () => {
+  const { dispatch } = useAppStateContext()
+
   const [show, setShow] = useState(false);
   const [showDropDown, setShowDropDown] = useState(false)
   const navigate = useNavigate()
@@ -31,7 +34,9 @@ const Navbar = () => {
       {showDropDown && (
         <div className="dropdown">
           <span>John doe</span>
-          <span onClick={() => navigate("/login")}>Logout</span>
+          <span onClick={() => dispatch({
+            type: "Logout"
+          })}>Logout</span>
         </div>
       )}
     </div>

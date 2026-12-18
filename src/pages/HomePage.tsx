@@ -11,7 +11,11 @@ const HomePage = () => {
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await movieApi.get(movieApiRequests.fetchAllMovies)
+        const response = await movieApi.get(movieApiRequests.fetchAllMovies, {
+          headers: {
+            Authorization: `Bearer ${JSON.parse(localStorage.getItem("user") as string)?.token}`,
+          }
+        })
         setMovies(response.data.movies)
         console.log(response.data.movies)
         console.log(Object.keys(response.data.movies))
