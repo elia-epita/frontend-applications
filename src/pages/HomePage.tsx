@@ -4,35 +4,31 @@ import { movieApi } from '../constants/axios.ts'
 import { movieApiRequests } from '../constants/requests.ts'
 import Row from '../components/Row.tsx'
 import Banner from '../components/Banner.tsx'
+import { useDispatch, useSelector } from 'react-redux'
+import { AppDispatch } from '../store/store.ts'
+import { getMovies, getMoviesError, getMoviesStatus, selectAllMovies } from '../features/movieSlice.ts'
 
 const HomePage = () => {
-  const [movies, setMovies] = useState([])
+  const dispatch = useDispatch<AppDispatch>()
+
+  const movies = useSelector(selectAllMovies)
+  const status = useSelector(getMoviesStatus)
+  const error = useSelector(getMoviesError)
 
   useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await movieApi.get(movieApiRequests.fetchAllMovies, {
-          headers: {
-            Authorization: `Bearer ${JSON.parse(localStorage.getItem("user") as string)?.token}`,
-          }
-        })
-        setMovies(response.data.movies)
-        console.log(response.data.movies)
-        console.log(Object.keys(response.data.movies))
-        console.log(Object.entries(response.data.movies))
-      } catch(error) {
-        console.log(error)
-      }
+    if (status === "idle") {
+      dispatch(getMovies())
     }
-    fetchData();
-  }, [])
+    console.log(status)
+    console.log(movies)
+  }, [status, dispatch])
 
   return (
     <div className='page' style={{ backgroundColor: '#111', overflow: 'hidden' }}>
       <Navbar />
       <Banner />
       {Object.entries(movies).map((movieInfo, index) => (
-        <Row key={index} title={movieInfo[0]} movies={movieInfo[1]} isLarge={index === 0}/>
+        <Row key={index} title={movieInfo[0]} movies={movieInfo[1]} isLarge={index === 0} />
       ))}
     </div>
   )

@@ -5,6 +5,8 @@ import App from './App.tsx';
 import reportWebVitals from './reportWebVitals.ts';
 import { BrowserRouter } from 'react-router-dom';
 import { AppStateProvider } from './context/AppStateProvider.tsx';
+import { Provider } from "react-redux"
+import { store } from './store/store.ts';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -12,9 +14,11 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
     <BrowserRouter>
-      <AppStateProvider>
-        <App />
-      </AppStateProvider>
+      <Provider store={store}>
+        <AppStateProvider>
+          <App />
+        </AppStateProvider>
+      </Provider>
     </BrowserRouter>
   </React.StrictMode>
 );
